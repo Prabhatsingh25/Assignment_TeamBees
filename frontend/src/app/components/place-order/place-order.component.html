@@ -1,0 +1,70 @@
+<div class="card">
+  <h2>Place Order</h2>
+  
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="success" class="success">{{ success }}</div>
+  
+  <form (ngSubmit)="onSubmit()" #orderForm="ngForm">
+    <div class="form-group">
+      <label for="customerName">Customer Name</label>
+      <input
+        type="text"
+        id="customerName"
+        name="customerName"
+        [(ngModel)]="customerName"
+        required
+        maxlength="200">
+    </div>
+
+    <h3>Order Items</h3>
+    <div *ngFor="let item of orderItems; let i = index" class="order-item">
+      <div style="flex: 2;">
+        <label>Product</label>
+        <select
+          [(ngModel)]="item.productId"
+          [name]="'productId' + i"
+          required>
+          <option value="0">Select a product</option>
+          <option *ngFor="let product of products" [value]="product.productId">
+            {{ product.name }} - {{ product.price | currency }} (Stock: {{ product.stockQty }})
+          </option>
+        </select>
+      </div>
+      <div style="flex: 1;">
+        <label>Quantity</label>
+        <input
+          type="number"
+          [(ngModel)]="item.qty"
+          [name]="'qty' + i"
+          min="1"
+          required>
+      </div>
+      <div style="display: flex; align-items: flex-end;">
+        <button
+          type="button"
+          class="btn btn-danger"
+          (click)="removeOrderItem(i)"
+          [disabled]="orderItems.length === 1">
+          Remove
+        </button>
+      </div>
+    </div>
+
+    <button 
+      type="button" 
+      class="btn btn-secondary"
+      (click)="addOrderItem()"
+      style="margin-bottom: 1rem;">
+      Add Item
+    </button>
+
+    <div>
+      <button type="submit" class="btn btn-success" [disabled]="loading || !orderForm.valid">
+        {{ loading ? 'Placing Order...' : 'Place Order' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

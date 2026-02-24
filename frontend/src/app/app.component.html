@@ -1,0 +1,13 @@
+<nav class="navbar">
+  <h1>{{ title }}</h1>
+  <ul>
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Products</a></li>
+    <li><a routerLink="/products/new" routerLinkActive="active">Add Product</a></li>
+    <li><a routerLink="/orders/new" routerLinkActive="active">Place Order</a></li>
+    <li><a routerLink="/orders" routerLinkActive="active">Order History</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <router-outlet></router-outlet>
+</div>

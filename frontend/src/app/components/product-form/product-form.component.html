@@ -1,0 +1,62 @@
+<div class="card">
+  <h2>{{ productId ? 'Edit Product' : 'Create Product' }}</h2>
+  
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="success" class="success">{{ success }}</div>
+  
+  <form (ngSubmit)="onSubmit()" #productForm="ngForm">
+    <div class="form-group">
+      <label for="name">Product Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        [(ngModel)]="formData.name"
+        required
+        maxlength="200">
+    </div>
+
+    <div class="form-group">
+      <label for="price">Price</label>
+      <input
+        type="number"
+        id="price"
+        name="price"
+        [(ngModel)]="formData.price"
+        required
+        min="0.01"
+        step="0.01">
+    </div>
+
+    <div class="form-group">
+      <label for="stockQty">Stock Quantity</label>
+      <input
+        type="number"
+        id="stockQty"
+        name="stockQty"
+        [(ngModel)]="formData.stockQty"
+        required
+        min="0">
+    </div>
+
+    <div class="form-group">
+      <label for="image">Product Image</label>
+      <input
+        type="file"
+        id="image"
+        name="image"
+        accept="image/*"
+        (change)="onFileChange($event)">
+      <small style="color: #666; display: block; margin-top: 0.5rem;">
+        Accepted formats: JPG, PNG, GIF
+      </small>
+    </div>
+
+    <button type="submit" class="btn btn-success" [disabled]="loading || !productForm.valid">
+      {{ loading ? 'Saving...' : (productId ? 'Update Product' : 'Create Product') }}
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="cancel()">
+      Cancel
+    </button>
+  </form>
+</div>
